@@ -50,6 +50,9 @@ jobs:
     timeout-minutes: ${{ fromJSON(vars.PLAYWRIGHT_JOB_TIMEOUT || '45') }}
     container:
       image: yireo/playwright:1.63.0
+      credentials:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
       options: --user root
       volumes:
         - /var/run/docker.sock:/var/run/docker.sock
