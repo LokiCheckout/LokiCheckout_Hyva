@@ -57,7 +57,7 @@
     "tests": {
         "unit": 0,
         "integration": 13,
-        "functional": 0
+        "functional": 4
     },
     "module_name": "LokiCheckout_Hyva",
     "composer_name": "loki-checkout/magento2-hyva",
