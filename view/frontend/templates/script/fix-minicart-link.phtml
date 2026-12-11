@@ -1,17 +1,20 @@
 <?php
 declare(strict_types=1);
 
+use Hyva\Theme\ViewModel\HyvaCsp;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 
-/** @version 1.1.0 */
+/** @version 1.1.1 */
 /** @var Template $block */
 /** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
 ?>
 <script>
     document.addEventListener('toggle-cart', function(event) {
-        if (event.detail.isOpen) {
+        if (event.detail?.isOpen) {
             window.location.href = '<?= $escaper->escapeJs($block->getUrl('checkout/cart')) ?>';
         }
     });
 </script>
+<?php $hyvaCsp->registerInlineScript(); ?>
